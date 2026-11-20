@@ -1,6 +1,6 @@
 import random
-MIN_VALUE = -100
-MAX_VALUE = 100
+MIN_VALUE = -10000
+MAX_VALUE = 10000
 MAX_COUNT = 1_000_000
 MAX_SEARCH = 1000
 def fill(count, low = MIN_VALUE, high = MAX_VALUE, seed = None):

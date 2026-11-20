@@ -175,13 +175,12 @@ def handle_sort(args):
     array = read_array(args.input)
     method = sorting.METHODS[args.method]
     measure(f'sort ({args.method})', method, [array, args.order == 'desc'])
-    method(array, args.order == 'desc')
     if args.output:
         write_array(args.output, array)
         part = f'Записано элементов: {len(array)} в файл {args.output}'
     else:
         part = ' '.join(str(x) for x in array)
-    print(part + '; Массив отсортирован.')
+    #print(part + '; Массив отсортирован.')
     return 0
 
 def handle_search(args):
