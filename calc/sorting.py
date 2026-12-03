@@ -7,6 +7,11 @@ def out_of_order(a, b, descending):
     else:
         return a > b
 
+def before(a, b, descending):
+    """Возвращает True, если a должно стоять строго раньше b."""
+    if descending: return a > b
+    else: return a < b
+
 def bubble(values, descending):
     """Сортирует список на месте пузырьком."""
     n = len(values)
@@ -59,11 +64,42 @@ def counting(values,descending=False):
             values[k] = number + low
             k += 1
 
+def quick(values, descending=False):
+        """Сортирует список на месте быстрой сортировкой."""
+        quick_range(values, 0, len(values) - 1, descending)
+
+def quick_range(values, left, right, descending):
+    """Сортирует на месте участок списка values[left..right]."""
+    while left < right:
+        supp = values[(left + right) // 2]
+        i = left
+        j = right
+
+        while i <= j:
+            while before(values[i], supp, descending):
+                i += 1
+            while before(supp, values[j], descending):
+                j -= 1
+            if i <= j:
+                values[i], values[j] = values[j], values[i]
+                i += 1
+                j -= 1
+
+        if j - left < right - i:
+            if left < j:
+                quick_range(values, left, j, descending)
+            left = i
+        else:
+            if i < right:
+                quick_range(values, i, right, descending)
+            right = j
+
 
 
 METHODS = {
     'bubble': bubble,
     'selection': selection,
     'insertion': insertion,
-    'counting': counting
+    'counting': counting,
+    'quick': quick
 }
