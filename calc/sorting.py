@@ -94,12 +94,39 @@ def quick_range(values, left, right, descending):
                 quick_range(values, i, right, descending)
             right = j
 
+def merge(values, descending=False):
+    merge_range(values, 0, len(values) - 1, descending)
 
+def merge_range(values, left, right, descending):
+    if left >= right:
+        return 
+    mid = (left + right) // 2
+    merge_range(values, left, mid, descending)
+    merge_range(values, mid + 1, right, descending)
+    merge_parts(values, left, mid, right, descending)
+
+def merge_parts(values, left, mid, right, descending):
+    result = []
+    i = left
+    j = mid + 1
+
+    while i <= mid and j <= right:
+        if before(values[j], values[i], descending):
+            result.append(values[j])
+            j += 1
+        else:
+            result.append(values[i])
+            i += 1
+    result.extend(values[i:mid + 1])
+    result.extend(values[j:right + 1])
+
+    values[left:right + 1] = result
 
 METHODS = {
     'bubble': bubble,
     'selection': selection,
     'insertion': insertion,
     'counting': counting,
-    'quick': quick
+    'quick': quick,
+    'merge': merge
 }
