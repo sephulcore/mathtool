@@ -122,11 +122,33 @@ def merge_parts(values, left, mid, right, descending):
 
     values[left:right + 1] = result
 
+def sift(values, i, size, descending):
+    while True:
+        chosen = i
+        for c in[2 * i + 1, 2 * i + 2]:
+            if c < size:
+                if before(values[chosen], values[c], descending):
+                    chosen = c
+        if chosen == i:
+            return
+        values[i], values[chosen] = values[chosen], values[i]
+        i = chosen
+
+def heap(values, descending=False):
+    n = len(values)
+    for i in range(n // 2 - 1, -1, -1):
+        sift(values, i, n, descending)
+    for end in range(n - 1, 0, -1):
+        values[0], values[end] = values[end], values[0]
+        sift(values, 0, end, descending)
+
+
 METHODS = {
     'bubble': bubble,
     'selection': selection,
     'insertion': insertion,
     'counting': counting,
     'quick': quick,
-    'merge': merge
+    'merge': merge,
+    'heap': heap
 }
