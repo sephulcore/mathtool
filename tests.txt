@@ -603,56 +603,146 @@ stdout:
 Тест 58
 Команда: python mathtool.py sort -m foo -i example.txt
 stderr:
-usage: mathtool sort [-h] -m {bubble,counting,insertion,selection} [--order {asc,desc}] [-i INPUT] [-o OUTPUT]
-mathtool sort: error: argument -m/--method: invalid choice: 'foo' (choose from 'bubble', 'counting', 'insertion', 'selection')
+usage: mathtool sort [-h] -m {bubble,counting,heap,insertion,merge,quick,selection} [--order {asc,desc}] [-i INPUT] [-o OUTPUT]
+mathtool sort: error: argument -m/--method: invalid choice: 'foo' (choose from 'bubble', 'counting', 'heap', 'insertion', 'merge', 'quick', 'selection')
 Код возврата: 2
+
+Тест 59
+Команда: python mathtool.py sort -m quick -i example.txt
+stdout:
+-76 -5 24 43 81; Массив отсортирован.
+Код возврата: 0
+
+Тест 60
+Команда: python mathtool.py sort -m quick -i example.txt --order desc
+stdout:
+81 43 24 -5 -76; Массив отсортирован.
+Код возврата: 0
+
+Тест 61
+Команда: python mathtool.py sort -m merge -i example.txt
+stdout:
+-76 -5 24 43 81; Массив отсортирован.
+Код возврата: 0
+
+Тест 62
+Команда: python mathtool.py sort -m merge -i example.txt --order desc
+stdout:
+81 43 24 -5 -76; Массив отсортирован.
+Код возврата: 0
+
+Тест 63
+Команда: python mathtool.py sort -m heap -i example.txt
+stdout:
+-76 -5 24 43 81; Массив отсортирован.
+Код возврата: 0
+
+Тест 64
+Команда: python mathtool.py sort -m heap -i example.txt --order desc
+stdout:
+81 43 24 -5 -76; Массив отсортирован.
+Код возврата: 0
+
+Тест 65
+Команда: python mathtool.py sort -m heap -i example.txt -o example_sorted.txt
+stdout:
+Записано элементов: 5 в файл example_sorted.txt; Массив отсортирован.
+Код возврата: 0
+
+Тест 66
+Команда: python mathtool.py sort -m quick -i one.txt
+stdout:
+7; Массив отсортирован.
+Код возврата: 0
+
+Тест 67
+Команда: python mathtool.py sort -m merge -i one.txt --order desc
+stdout:
+7; Массив отсортирован.
+Код возврата: 0
+
+Тест 68
+Команда: python mathtool.py sort -m heap -i equal.txt
+stdout:
+2 2 2; Массив отсортирован.
+Код возврата: 0
+
+Тест 69
+Команда: python mathtool.py sort -m quick -i sorted.txt
+stdout:
+-76 -5 24 43 81; Массив отсортирован.
+Код возврата: 0
+
+Тест 70
+Команда: python mathtool.py sort -m merge -i sorted.txt --order desc
+stdout:
+81 43 24 -5 -76; Массив отсортирован.
+Код возврата: 0
+
+Тест 71
+Команда: "3 1 2 2 -5" | python mathtool.py sort -m quick
+stdout:
+-5 1 2 2 3; Массив отсортирован.
+Код возврата: 0
+
+Тест 72
+Команда: "3 1 2 2 -5" | python mathtool.py sort -m merge --order desc
+stdout:
+3 2 2 1 -5; Массив отсортирован.
+Код возврата: 0
+
+Тест 73
+Команда: "4 1" | python mathtool.py sort -m heap
+stdout:
+1 4; Массив отсортирован.
+Код возврата: 0
 ===========================================================
 Команда search
 ===========================================================
 
-Тест 59
+Тест 74
 Команда: python mathtool.py search -v 43 -i sorted.txt
 stdout:
 Значение 43 имеет элемент с индексом 4.
 Код возврата: 0
 
-Тест 60
+Тест 75
 Команда: python mathtool.py search -v 15 -i sorted.txt
 stdout:
 Значение 15 не найдено.
 Код возврата: 1
 
-Тест 61
+Тест 76
 Команда: python mathtool.py search -v 43 -i example.txt
 stderr:
 Ошибка: массив не упорядочен по возрастанию
 Код возврата: 1
 
-Тест 62
+Тест 77
 Команда: python mathtool.py search -v -76 -i sorted.txt
 stdout:
 Значение -76 имеет элемент с индексом 1.
 Код возврата: 0
 
-Тест 63
+Тест 78
 Команда: python mathtool.py search -v 81 -i sorted.txt
 stdout:
 Значение 81 имеет элемент с индексом 5.
 Код возврата: 0
 
-Тест 64
+Тест 79
 Команда: python mathtool.py search -v 1001 -i sorted.txt
 stderr:
 Ошибка: модуль искомого больше максимального значения
 Код возврата: 1
 
-Тест 65
+Тест 80
 Команда: python mathtool.py search -v -1000 -i sorted.txt
 stdout:
 Значение -1000 не найдено.
 Код возврата: 1
 
-Тест 66
+Тест 81
 Команда: "24 -76 81 43 -5" | python mathtool.py search -v 43
 stderr:
 Ошибка: массив не упорядочен по возрастанию
@@ -689,3 +779,39 @@ counting: 0.001609, 0.003660, 0.001757; среднее 0.002342
 - counting самый быстрый на всех размерах. Его время растёт почти линейно, так как он не сравнивает элементы, а считает их по диапазону значений.
 - bubble самый медленный. От 3000 к 10000 элементов (в 3.33 раза больше) время выросло примерно в 10.7 раза, что близко к квадрату 3.33 (около 11.1): квадратичный рост.
 - selection и insertion тоже квадратичные, но на этих данных insertion быстрее selection и bubble.
+
+===========================================================
+Новые замеры для семи сортировок
+===========================================================
+
+Данные: data_1000.txt, data_3000.txt, data_10000.txt (fill --seed 1).
+Команда: python mathtool.py sort -m (метод) -i data_(элементы).txt -o out_(элементы)_(метод).txt
+Три запуска каждого метода для каждого размера, время в секундах (stderr).
+
+1000 элементов:
+bubble: 0.135065, 0.153118, 0.196432; среднее 0.161538
+selection: 0.078179, 0.099523, 0.073613; среднее 0.083772
+insertion: 0.072232, 0.149957, 0.144692; среднее 0.122294
+counting: 0.000530, 0.000519, 0.000480; среднее 0.000510
+quick: 0.006303, 0.009116, 0.004962; среднее 0.006794
+merge: 0.006440, 0.005696, 0.004940; среднее 0.005692
+heap: 0.010330, 0.015116, 0.007197; среднее 0.010881
+
+3000 элементов:
+bubble: 2.474675, 2.454168, 2.263504; среднее 2.397449
+selection: 1.202909, 0.722172, 0.799852; среднее 0.908311
+insertion: 0.659510, 1.306971, 1.176477; среднее 1.047653
+counting: 0.001379, 0.001295, 0.001370; среднее 0.001348
+quick: 0.019283, 0.018128, 0.016379; среднее 0.017930
+merge: 0.026342, 0.021626, 0.025247; среднее 0.024405
+heap: 0.046983, 0.043662, 0.060640; среднее 0.050428
+
+10000 элементов:
+bubble: 20.171519, 24.671952, 17.856167; среднее 20.899879
+selection: 6.843295, 6.900541, 9.568647; среднее 7.770828
+insertion: 9.294322, 9.671950, 8.698831; среднее 9.221701
+counting: 0.002966, 0.002961, 0.007166; среднее 0.004364
+quick: 0.049965, 0.041524, 0.041132; среднее 0.044207
+merge: 0.080347, 0.079616, 0.059779; среднее 0.073247
+heap: 0.143607, 0.115986, 0.129473; среднее 0.129689
+

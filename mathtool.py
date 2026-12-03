@@ -180,7 +180,7 @@ def handle_sort(args):
         part = f'Записано элементов: {len(array)} в файл {args.output}'
     else:
         part = ' '.join(str(x) for x in array)
-    #print(part + '; Массив отсортирован.')
+    print(part + '; Массив отсортирован.')
     return 0
 
 def handle_search(args):
